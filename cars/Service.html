@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+           
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background-image: url(./imag/1x.jpg);
+            background-repeat: no-repeat;      
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+                   
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        /* 3D Card Container */
+        .product-card-3d {
+            width: 300px;
+            height: 300px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 20px;
+        }
+
+        .product-card-3d:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #F3E9D5, #DCC8AA, #BEAA91);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #1A281E, #FEFCE0);
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .product-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card-3d:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .product-rating {
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #F3E9D5, #DCC8AA, #DEAA91);
+            border-radius: 20PX;
+            margin: 12PX auto 0;
+            box-shadow: 0 2px 10px rgba(190, 170, 145, 0.4);
+        }
+
+        .back-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .back-desc {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .buy-btn-3d {
+            background: white;
+            color: black;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn-3d:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* صور المنتجات */
+        .p1 { background-image: url(./imag/2.jpeg); }
+        .p2 { background-image: url('./imag/3.jpg'); }
+        .p3 { background-image: url('https://d.photos/400/300?random=42'); }
+        .p4 { background-image: url('https://d.photos/400/300?random=43'); }
+        .p5 { background-image: url('https://d.photos/400/300?random=44'); }
+        .p6 { background-image: url('https://d.photos/400/300?random=45'); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="products-grid">
+            <div class="product-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="product-img p1"></div>
+                        <div class="product-info">
+                            <div class="product-title"> فحص السيارة🚗</div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="back-title">فحص شامل ودقيق للسيارة قبل الشراء</div>
+                        <div class="back-desc">
+                        ✔️ فحص المحرك
+                        ✔️ فحص الهيكل
+                        ✔️ تقرير احترافي كامل </div>
+                        <div class="product-rating"></div>
+                        <div class="product-price">$199</div>
+                        <button class="buy-btn-3d">اطلب الخدمة</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="product-img p2"></div>
+                        <div class="product-info">
+                            <div class="product-title"> التقسيط والتمويل💳</div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="back-title">نوفر خطط تقسيط مرنة تناسب ميزانيتك</div>
+                         <div class="back-desc">✔️ دفعات مريحة
+                            ✔️ إجراءات سريعة
+                            ✔️ موافقة سهلة
+                        </div>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ 4.8</div>
+                        <div class="product-price">$89</div>                   
+                        <button class="buy-btn-3d">اطلب الخدمة</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="product-img p3"></div>
+                        <div class="product-info">
+                            <div class="product-title">الصيانة🛠️</div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="back-title">صيانة احترافية للحفاظ على أداء السيارة</div>
+                        <div class="back-desc">✔️ تغيير الزيوت
+                        ✔️ فحص شامل
+                        ✔️ قطع أصلية
+                    </div>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ 4.8</div>
+                        <div class="product-price">$89</div>
+                        <button class="buy-btn-3d">اطلب الخدمة</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="product-img p4"></div>
+                        <div class="product-info">
+                        <div class="product-title"> التأمين على السيارات🛡️</div>   
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="back-title">تأمين شامل لحماية سيارتك براحة وأمان</div>
+                        <div class="back-desc">
+                        ✔️ تغطية شاملة
+                        ✔️ أسعار مناسبة
+                        ✔️ دعم سريع
+                    </div>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ 4.7</div>
+                        <div class="product-price">$49</div>
+                        <button class="buy-btn-3d">اطلب الخدمة</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="product-img p5"></div>
+                        <div class="product-info">
+                        <div class="product-title"> توصيل السيارة🚚</div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="back-title">نوصل سيارتك إلى باب المنزل بأمان</div>
+                        <div class="back-desc">
+                        ✔️ توصيل سريع
+                        ✔️ متابعة مباشرة
+                        ✔️ خدمة موثوقة
+                    </div>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ 4.6</div>
+                        <div class="product-price">$29</div>
+                        <button class="buy-btn-3d">اطلب الخدمة</button>
+                    </div>
+                </div>
+            </div>
+
+             <div class="product-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="product-img p5"></div>
+                        <div class="product-info">
+                        <div class="product-title"> الضمان الممتد📄</div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="back-title">ضمان إضافي يمنحك راحة وثقة أكبر</div>
+                        <div class="back-desc">
+                        ✔️ حماية طويلة
+                        ✔️ دعم فني
+                        ✔️ صيانة معتمدة
+                    </div>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ 4.6</div>
+                        <div class="product-price">$29</div>
+                        <button class="buy-btn-3d">اطلب الخدمة</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="product-img p6"></div>
+                        <div class="product-info">
+                        <div class="product-title"> استبدال السيارات🔄</div>
+                        </div>
+                    </div>
+                    <div class="card-back">                                 
+                        <div class="back-title"> استبدل سيارتك القديمة بأحدث الموديلات</div>
+                        <div class="back-desc">
+                        ✔️ تقييم عادل
+                        ✔️ إجراءات سهلة
+                        ✔️ خيارات متعددة
+                        </div>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ 4.9</div>
+                        <div class="product-price">$79</div>
+                        <button class="buy-btn-3d">اطلب الخدمة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
